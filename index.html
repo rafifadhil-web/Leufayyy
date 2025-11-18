@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6A4C9C">
+    <title>Leufayyy - Sewa & Desain Baju Custom</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-color: #6A4C9C;
+            --secondary-color: #FFFFFF;
+            --accent-color: #F2F2F2;
+            --text-primary: #333333;
+            --text-secondary: #888888;
+            --dark-bg: #121212;
+            --dark-accent: #9C7FD4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background-color: var(--dark-bg);
+            color: var(--secondary-color);
+        }
+
+        /* Loading Screen */
+        #loadingScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-accent));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .mascot {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Header */
+        .navbar {
+            background-color: var(--primary-color) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        body.dark-mode .navbar {
+            background-color: #1a1a1a !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(rgba(106, 76, 156, 0.6), rgba(106, 76, 156, 0.6)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%236A4C9C" width="1200" height="600"/><path fill="%239C7FD4" opacity="0.3" d="M0,300 Q300,200 600,300 T1200,300 L1200,600 L0,600 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: var(--dark-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Category Cards */
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 2px solid var(--accent-color);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(106, 76, 156, 0.3);
+        }
+
+        body.dark-mode .category-card {
+            background: #2a2a2a;
+            border-color: #444;
+        }
+
+        body.dark-mode .category-card:hover {
+            border-color: var(--dark-accent);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        body.dark-mode .product-card {
+            background: #2a2a2a;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-body {
+            padding: 20px;
+        }
+
+        /* Design Canvas */
+        #designCanvas {
+            border: 2px solid var(--accent-color);
+            background: white;
+            cursor: crosshair;
+        }
+
+        body.dark-mode #designCanvas {
+            background: #2a2a2a;
+            border-color: #444;
+        }
+
+        /* Cart Badge */
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        body.dark-mode footer {
+            background-color: #1a1a1a;
+        }
+
+        /* Floating Mascot */
+        .floating-mascot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            z-index: 1000;
+            animation: float 3s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 15px;
+        }
+
+        body.dark-mode .modal-content {
+            background: #2a2a2a;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-section {
+                height: 400px;
+            }
+        }
+
+        .page-transition {
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen">
+        <svg class="mascot" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="80" fill="#9C7FD4"/>
+            <circle cx="75" cy="85" r="10" fill="white"/>
+            <circle cx="125" cy="85" r="10" fill="white"/>
+            <path d="M 70 120 Q 100 140 130 120" stroke="white" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <rect x="85" y="40" width="30" height="20" fill="#6A4C9C" rx="10"/>
+        </svg>
+        <h2 class="text-white mb-3">Leufayyy</h2>
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Floating Mascot -->
+    <div class="floating-mascot" onclick="showMascotMessage()">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="80" fill="#9C7FD4"/>
+            <circle cx="75" cy="85" r="10" fill="white"/>
+            <circle cx="125" cy="85" r="10" fill="white"/>
+            <path d="M 70 120 Q 100 140 130 120" stroke="white" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home')">
+                <i class="bi bi-shop"></i> Leufayyy
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('rental')">
+                            <i class="bi bi-bag"></i> Sewa Baju
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('custom')">
+                            <i class="bi bi-palette"></i> Desain Custom
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('profile')">
+                            <i class="bi bi-person"></i> Profil
+                        </a>
+                    </li>
+                    <li class="nav-item position-relative">
+                        <a class="nav-link" href="#" onclick="showPage('cart')">
+                            <i class="bi bi-cart"></i> Keranjang
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="toggleDarkMode()">
+                            <i class="bi bi-moon-stars" id="darkModeIcon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="appContent"></div>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5>Tentang Leufayyy</h5>
+                    <p class="text-white-50">Platform sewa dan desain baju custom terpercaya</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Kontak</h5>
+                    <p class="text-white-50">
+                        <i class="bi bi-envelope"></i> info@leufayyy.com<br>
+                        <i class="bi bi-phone"></i> +62 812-3456-7890
+                    </p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Ikuti Kami</h5>
+                    <div>
+                        <a href="#" class="text-white me-3"><i class="bi bi-instagram fs-4"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-facebook fs-4"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-twitter fs-4"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <p class="mb-0">&copy; 2025 Leufayyy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,Y29uc3QgQ0FDSEVfTkFNRSA9ICdsZXVmYXl5eS12MSc7DQpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2luc3RhbGwnLCAoZXZlbnQpID0+IHsNCiAgICBzZWxmLnNraXBXYWl0aW5nKCk7DQp9KTsNCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCAoZXZlbnQpID0+IHsNCiAgICBldmVudC5yZXNwb25kV2l0aChmZXRjaChldmVudC5yZXF1ZXN0KSk7DQp9KTs=')
+                .catch(err => console.log('SW registration failed'));
+        }
+
+        // App State
+        const appState = {
+            currentPage: 'home',
+            user: JSON.parse(localStorage.getItem('user')) || null,
+            cart: JSON.parse(localStorage.getItem('cart')) || [],
+            darkMode: localStorage.getItem('darkMode') === 'true',
+            products: [
+                { id: 1, name: 'Gaun Pesta Elegan', category: 'pesta', price: 150000, image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect fill="%23ff69b4" width="300" height="400"/><text x="50%" y="50%" fill="white" font-size="20" text-anchor="middle">Gaun Pesta</text></svg>' },
+                { id: 2, name: 'Jas Formal Premium', category: 'formal', price: 200000, image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect fill="%23333333" width="300" height="400"/><text x="50%" y="50%" fill="white" font-size="20" text-anchor="middle">Jas Formal</text></svg>' },
+                { id: 3, name: 'Kemeja Kasual', category: 'kasual', price: 75000, image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect fill="%2387ceeb" width="300" height="400"/><text x="50%" y="50%" fill="white" font-size="20" text-anchor="middle">Kemeja Kasual</text></svg>' },
+                { id: 4, name: 'Dress Cocktail', category: 'pesta', price: 175000, image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect fill="%23dda0dd" width="300" height="400"/><text x="50%" y="50%" fill="white" font-size="20" text-anchor="middle">Dress Cocktail</text></svg>' },
+                { id: 5, name: 'Blazer Bisnis', category: 'formal', price: 180000, image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect fill="%23696969" width="300" height="400"/><text x="50%" y="50%" fill="white" font-size="20" text-anchor="middle">Blazer</text></svg>' },
+                { id: 6, name: 'T-Shirt Trendy', category: 'kasual', price: 50000, image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect fill="%2398fb98" width="300" height="400"/><text x="50%" y="50%" fill="white" font-size="20" text-anchor="middle">T-Shirt</text></svg>' }
+            ]
+        };
+
+        // Initialize App
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                    showPage('home');
+                }, 500);
+            }, 2000);
+
+            if (appState.darkMode) {
+                document.body.classList.add('dark-mode');
+                document.getElementById('darkModeIcon').className = 'bi bi-sun';
+            }
+            updateCartCount();
+        });
+
+        // Page Router
+        function showPage(page) {
+            showLoading();
+            setTimeout(() => {
+                appState.currentPage = page;
+                const content = document.getElementById('appContent');
+                
+                switch(page) {
+                    case 'home':
+                        content.innerHTML = getHomePage();
+                        break;
+                    case 'rental':
+                        content.innerHTML = getRentalPage();
+                        break;
+                    case 'custom':
+                        content.innerHTML = getCustomPage();
+                        setTimeout(() => initDesignCanvas(), 100);
+                        break;
+                    case 'cart':
+                        content.innerHTML = getCartPage();
+                        break;
+                    case 'profile':
+                        content.innerHTML = getProfilePage();
+                        break;
+                    case 'checkout':
+                        content.innerHTML = getCheckoutPage();
+                        break;
+                }
+                
+                hideLoading();
+                window.scrollTo(0, 0);
+            }, 500);
+        }
+
+        function showLoading() {
+            const loading = document.getElementById('loadingScreen');
+            loading.style.display = 'flex';
+            loading.style.opacity = '1';
+        }
+
+        function hideLoading() {
+            const loading = document.getElementById('loadingScreen');
+            loading.style.opacity = '0';
+            setTimeout(() => loading.style.display = 'none', 500);
+        }
+
+        // Home Page
+        function getHomePage() {
+            return `
+                <div class="page-transition">
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <h1>Sewa dan Desain Baju Custom<br>Sesuai Keinginan Anda</h1>
+                            <p>Platform terpercaya untuk kebutuhan fashion Anda</p>
+                            <button class="btn btn-primary-custom" onclick="showPage('rental')">
+                                Mulai Sekarang
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="container my-5">
+                        <h2 class="text-center mb-5">Kategori Pilihan</h2>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="category-card text-center" onclick="filterCategory('pesta')">
+                                    <i class="bi bi-stars category-icon"></i>
+                                    <h4>Pesta</h4>
+                                    <p class="text-secondary">Gaun dan pakaian untuk acara pesta</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="category-card text-center" onclick="filterCategory('formal')">
+                                    <i class="bi bi-briefcase category-icon"></i>
+                                    <h4>Formal</h4>
+                                    <p class="text-secondary">Jas dan blazer untuk acara formal</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="category-card text-center" onclick="filterCategory('kasual')">
+                                    <i class="bi bi-heart category-icon"></i>
+                                    <h4>Kasual</h4>
+                                    <p class="text-secondary">Pakaian santai untuk sehari-hari</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-5">
+                            <div class="col-md-6">
+                                <div class="category-card text-center" onclick="showPage('rental')">
+                                    <i class="bi bi-bag-check category-icon"></i>
+                                    <h4>Sewa Baju</h4>
+                                    <p class="text-secondary">Pilih dari koleksi baju sewaan kami</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="category-card text-center" onclick="showPage('custom')">
+                                    <i class="bi bi-palette category-icon"></i>
+                                    <h4>Desain Custom</h4>
+                                    <p class="text-secondary">Buat desain baju sesuai keinginan Anda</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Rental Page
+        function getRentalPage(category = 'all') {
+            const filteredProducts = category === 'all' 
+                ? appState.products 
+                : appState.products.filter(p => p.category === category);
+
+            return `
+                <div class="page-transition container my-5">
+                    <h2 class="mb-4">Koleksi Baju Sewaan</h2>
+                    
+                    <div class="mb-4">
+                        <button class="btn btn-outline-primary me-2" onclick="filterCategory('all')">Semua</button>
+                        <button class="btn btn-outline-primary me-2" onclick="filterCategory('pesta')">Pesta</button>
+                        <button class="btn btn-outline-primary me-2" onclick="filterCategory('formal')">Formal</button>
+                        <button class="btn btn-outline-primary me-2" onclick="filterCategory('kasual')">Kasual</button>
+                    </div>
+
+                    <div class="row">
+                        ${filteredProducts.map(product => `
+                            <div class="col-md-4 mb-4">
+                                <div class="product-card">
+                                    <img src="${product.image}" class="product-img" alt="${product.name}">
+                                    <div class="product-body">
+                                        <h5>${product.name}</h5>
+                                        <p class="text-secondary">${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</p>
+                                        <h4 class="text-primary">Rp ${product.price.toLocaleString()}/hari</h4>
+                                        <button class="btn btn-primary w-100" onclick="addToCart(${product.id}, 'rental')">
+                                            <i class="bi bi-cart-plus"></i> Sewa Sekarang
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterCategory(category) {
+            showPage('rental');
+            setTimeout(() => {
+                document.getElementById('appContent').innerHTML = getRentalPage(category);
+            }, 100);
+        }
+
+        // Custom Design Page
+        function getCustomPage() {
+            return `
+                <div class="page-transition container my-5">
+                    <h2 class="mb-4">Desain Baju Custom</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5>Alat Desain</h5>
+                                    <hr>
+                                    <div class="mb-3">
+                                        <label>Warna Dasar</label>
+                                        <input type="color" class="form-control" id="baseColor" value="#ffffff">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label>Tambah Teks</label>
+                                        <input type="text" class="form-control" id="designText" placeholder="Masukkan teks">
+                                        <button class="btn btn-sm btn-primary mt-2 w-100" onclick="addTextToCanvas()">
+                                            <i class="bi bi-fonts"></i> Tambah
+                                        </button>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label>Ukuran</label>
+                                        <select class="form-select" id="shirtSize">
+                                            <option>S</option>
+                                            <option>M</option>
+                                            <option>L</option>
+                                            <option>XL</option>
+                                            <option>XXL</option>
+                                        </select>
+                                    </div>
+                                    <button class="btn btn-success w-100" onclick="saveCustomDesign()">
+                                        <i class="bi bi-check-circle"></i> Tambah ke Keranjang
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5>Pratinjau Desain</h5>
+                                    <canvas id="designCanvas" width="600" height="400"></canvas>
+                                    <p class="text-muted mt-2">Harga: Rp 250.000</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        let canvas, ctx;
+        function initDesignCanvas() {
+            canvas = document.getElementById('designCanvas');
+            if (!canvas) return;
+            ctx = canvas.getContext('2d');
+            
+            // Draw T-shirt shape
+            drawTShirt();
+            
+            // Color picker event
+            document.getElementById('baseColor').addEventListener('change', (e) => {
+                drawTShirt(e.target.value);
+            });
+        }
+
+        function drawTShirt(color = '#ffffff') {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = color;
+            ctx.fillRect(150, 100, 300, 250);
+            ctx.fillRect(100, 100, 50, 100);
+            ctx.fillRect(450, 100, 50, 100);
+        }
+
+        function addTextToCanvas() {
+            const text = document.getElementById('designText').value;
+            if (text) {
+                ctx.font = '30px Arial';
+                ctx.fillStyle = '#000000';
+                ctx.textAlign = 'center';
+                ctx.fillText(text, 300, 225);
+            }
+        }
+
+        function saveCustomDesign() {
+            const customDesign = {
+                id: Date.now(),
+                name: 'Desain Custom',
+                type: 'custom',
+                size: document.getElementById('shirtSize').value,
+                price: 250000,
+                image: canvas.toDataURL()
+            };
+            
+            appState.cart.push(customDesign);
+            localStorage.setItem('cart', JSON.stringify(appState.cart));
+            updateCartCount();
+            alert('Desain berhasil ditambahkan ke keranjang!');
+            showPage('cart');
+        }
+
+        // Cart Page
+        function getCartPage() {
+            if (appState.cart.length === 0) {
+                return `
+                    <div class="page-transition container my-5 text-center">
+                        <i class="bi bi-cart-x" style="font-size: 5rem; color: var(--text-secondary);"></i>
+                        <h3 class="mt-3">Keranjang Kosong</h3>
+                        <p class="text-secondary">Belum ada item di keranjang Anda</p>
+                        <button class="btn btn-primary-custom mt-3" onclick="showPage('rental')">
+                            Mulai Belanja
+                        </button>
+                    </div>
+                `;
+            }
+
+            const total = appState.cart.reduce((sum, item) => sum + item.price, 0);
+
+            return `
+                <div class="page-transition container my-5">
+                    <h2 class="mb-4">Keranjang Belanja</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-8">
+                            ${appState.cart.map((item, index) => `
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <div class="row align-items-center">
+                                            <div class="col-md-3">
+                                                <img src="${item.image}" class="img-fluid rounded" alt="${item.name}">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h5>${item.name}</h5>
+                                                <p class="text-secondary mb-1">
+                                                    ${item.type === 'custom' ? 'Desain Custom' : 'Sewa Baju'}
+                                                </p>
+                                                ${item.size ? `<p class="mb-0">Ukuran: ${item.size}</p>` : ''}
+                                            </div>
+                                            <div class="col-md-3 text-end">
+                                                <h5 class="text-primary">Rp ${item.price.toLocaleString()}</h5>
+                                                <button class="btn btn-sm btn-danger" onclick="removeFromCart(${index})">
+                                                    <i class="bi bi-trash"></i> Hapus
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5>Ringkasan Belanja</h5>
+                                    <hr>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Subtotal</span>
+                                        <span>Rp ${total.toLocaleString()}</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Biaya Admin</span>
+                                        <span>Rp 5.000</span>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <strong>Total</strong>
+                                        <strong class="text-primary">Rp ${(total + 5000).toLocaleString()}</strong>
+                                    </div>
+                                    <button class="btn btn-primary-custom w-100" onclick="showPage('checkout')">
+                                        <i class="bi bi-credit-card"></i> Lanjut Pembayaran
+                                    </button>
+                                    <button class="btn btn-outline-secondary w-100 mt-2" onclick="showPage('rental')">
+                                        Lanjut Belanja
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Checkout Page
+        function getCheckoutPage() {
+            const total = appState.cart.reduce((sum, item) => sum + item.price, 0) + 5000;
+
+            return `
+                <div class="page-transition container my-5">
+                    <h2 class="mb-4">Pembayaran</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5>Informasi Pengiriman</h5>
+                                    <hr>
+                                    <div class="mb-3">
+                                        <label class="form-label">Nama Lengkap</label>
+                                        <input type="text" class="form-control" id="customerName" placeholder="Masukkan nama">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Alamat Lengkap</label>
+                                        <textarea class="form-control" id="customerAddress" rows="3" placeholder="Masukkan alamat"></textarea>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Nomor Telepon</label>
+                                            <input type="tel" class="form-control" id="customerPhone" placeholder="08xx xxxx xxxx">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="customerEmail" placeholder="email@example.com">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5>Metode Pembayaran</h5>
+                                    <hr>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="radio" name="payment" id="transfer" checked>
+                                        <label class="form-check-label" for="transfer">
+                                            <i class="bi bi-bank"></i> Transfer Bank
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="radio" name="payment" id="ewallet">
+                                        <label class="form-check-label" for="ewallet">
+                                            <i class="bi bi-wallet2"></i> E-Wallet (GoPay, OVO, Dana)
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="radio" name="payment" id="credit">
+                                        <label class="form-check-label" for="credit">
+                                            <i class="bi bi-credit-card"></i> Kartu Kredit/Debit
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5>Total Pembayaran</h5>
+                                    <hr>
+                                    <h3 class="text-primary mb-3">Rp ${total.toLocaleString()}</h3>
+                                    <button class="btn btn-primary-custom w-100" onclick="processCheckout()">
+                                        <i class="bi bi-check-circle"></i> Konfirmasi Pembayaran
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Profile Page
+        function getProfilePage() {
+            return `
+                <div class="page-transition container my-5">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="bi bi-person-circle" style="font-size: 5rem; color: var(--primary-color);"></i>
+                                    </div>
+                                    <h4>${appState.user?.name || 'Pengguna'}</h4>
+                                    <p class="text-secondary">${appState.user?.email || 'user@leufayyy.com'}</p>
+                                    <button class="btn btn-outline-primary w-100" onclick="editProfile()">
+                                        <i class="bi bi-pencil"></i> Edit Profil
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-8">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-clock-history"></i> Riwayat Transaksi</h5>
+                                    <hr>
+                                    <div class="text-center text-secondary py-5">
+                                        <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+                                        <p class="mt-2">Belum ada transaksi</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-gear"></i> Pengaturan</h5>
+                                    <hr>
+                                    <div class="form-check form-switch mb-3">
+                                        <input class="form-check-input" type="checkbox" id="notifToggle" checked>
+                                        <label class="form-check-label" for="notifToggle">
+                                            Notifikasi Pengingat
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-switch mb-3">
+                                        <input class="form-check-input" type="checkbox" id="darkModeToggle" 
+                                            ${appState.darkMode ? 'checked' : ''} onchange="toggleDarkMode()">
+                                        <label class="form-check-label" for="darkModeToggle">
+                                            Mode Gelap
+                                        </label>
+                                    </div>
+                                    <button class="btn btn-danger" onclick="logout()">
+                                        <i class="bi bi-box-arrow-right"></i> Keluar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Cart Functions
+        function addToCart(productId, type) {
+            const product = appState.products.find(p => p.id === productId);
+            if (product) {
+                const cartItem = {
+                    ...product,
+                    type: type,
+                    cartId: Date.now()
+                };
+                appState.cart.push(cartItem);
+                localStorage.setItem('cart', JSON.stringify(appState.cart));
+                updateCartCount();
+                
+                // Show toast notification
+                alert('Berhasil ditambahkan ke keranjang!');
+            }
+        }
+
+        function removeFromCart(index) {
+            if (confirm('Hapus item ini dari keranjang?')) {
+                appState.cart.splice(index, 1);
+                localStorage.setItem('cart', JSON.stringify(appState.cart));
+                updateCartCount();
+                showPage('cart');
+            }
+        }
+
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = appState.cart.length;
+        }
+
+        // Checkout Function
+        function processCheckout() {
+            const name = document.getElementById('customerName').value;
+            const address = document.getElementById('customerAddress').value;
+            const phone = document.getElementById('customerPhone').value;
+            const email = document.getElementById('customerEmail').value;
+
+            if (!name || !address || !phone || !email) {
+                alert('Mohon lengkapi semua data pengiriman!');
+                return;
+            }
+
+            showLoading();
+            
+            setTimeout(() => {
+                // Clear cart
+                appState.cart = [];
+                localStorage.setItem('cart', JSON.stringify(appState.cart));
+                updateCartCount();
+                
+                hideLoading();
+                alert('Pembayaran berhasil! Terima kasih atas pesanan Anda.');
+                showPage('profile');
+            }, 2000);
+        }
+
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            appState.darkMode = !appState.darkMode;
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', appState.darkMode);
+            
+            const icon = document.getElementById('darkModeIcon');
+            icon.className = appState.darkMode ? 'bi bi-sun' : 'bi bi-moon-stars';
+            
+            // Update toggle in profile page if exists
+            const toggle = document.getElementById('darkModeToggle');
+            if (toggle) toggle.checked = appState.darkMode;
+        }
+
+        // Profile Functions
+        function editProfile() {
+            const name = prompt('Masukkan nama baru:', appState.user?.name || 'Pengguna');
+            if (name) {
+                appState.user = { ...appState.user, name: name };
+                localStorage.setItem('user', JSON.stringify(appState.user));
+                showPage('profile');
+            }
+        }
+
+        function logout() {
+            if (confirm('Yakin ingin keluar?')) {
+                appState.user = null;
+                localStorage.removeItem('user');
+                alert('Berhasil keluar');
+                showPage('home');
+            }
+        }
+
+        // Mascot Message
+        function showMascotMessage() {
+            const messages = [
+                'Halo! Ada yang bisa saya bantu? 😊',
+                'Jangan lupa cek koleksi terbaru kami!',
+                'Desain custom bisa bikin baju impianmu lho!',
+                'Butuh bantuan? Klik icon untuk chat dengan kami!'
+            ];
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            alert(randomMessage);
+        }
+
+        // PWA Manifest
+        const manifest = {
+            name: "Leufayyy - Sewa & Desain Baju",
+            short_name: "Leufayyy",
+            description: "Platform sewa dan desain baju custom",
+            start_url: "/",
+            display: "standalone",
+            background_color: "#6A4C9C",
+            theme_color: "#6A4C9C",
+            icons: [
+                {
+                    src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><circle cx='100' cy='100' r='80' fill='%239C7FD4'/><circle cx='75' cy='85' r='10' fill='white'/><circle cx='125' cy='85' r='10' fill='white'/><path d='M 70 120 Q 100 140 130 120' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/></svg>",
+                    sizes: "192x192",
+                    type: "image/svg+xml"
+                },
+                {
+                    src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><circle cx='100' cy='100' r='80' fill='%239C7FD4'/><circle cx='75' cy='85' r='10' fill='white'/><circle cx='125' cy='85' r='10' fill='white'/><path d='M 70 120 Q 100 140 130 120' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/></svg>",
+                    sizes: "512x512",
+                    type: "image/svg+xml"
+                }
+            ]
+        };
+
+        // Create manifest link
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = manifestURL;
+        document.head.appendChild(link);
+
+        // Install prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install button after 3 seconds
+            setTimeout(() => {
+                if (confirm('Install Leufayyy sebagai aplikasi di perangkat Anda?')) {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then((choiceResult) => {
+                        deferredPrompt = null;
+                    });
+                }
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
